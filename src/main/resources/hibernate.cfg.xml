@@ -19,9 +19,11 @@
         </property>
 
         <property name="hibernate.hbm2ddl.auto">update</property>
-        <property name="show_sql">true</property>
 
-        <mapping class="com.example.entity.Student"/>
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- FIXED ENTITY -->
+        <mapping class="com.example.entity.Product"/>
 
     </session-factory>
 </hibernate-configuration>

@@ -3,8 +3,8 @@ package com.example.entity;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "students")
-public class Student {
+@Table(name = "products")
+public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,10 +13,10 @@ public class Student {
     private String name;
     private String city;
 
-    public Student() {
+    public Product() {
     }
 
-    public Student(String name, String city) {
+    public Product(String name, String city) {
         this.name = name;
         this.city = city;
     }

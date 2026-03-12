@@ -1,56 +1,56 @@
 package com.example.dao;
 
-import com.example.entity.Student;
+import com.example.entity.Product;
 import com.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 import java.util.List;
 
-public class StudentDAO {
+public class ProductDAO {
 
     // CREATE
-    public void saveStudent(Student student) {
+    public void saveProduct(Product product) {
         Transaction tx = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             tx = session.beginTransaction();
-            session.save(student);
+            session.save(product);
             tx.commit();
         }
     }
 
     // READ by ID
-    public Student getStudent(int id) {
+    public Product getProduct(int id) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.get(Student.class, id);
+            return session.get(Product.class, id);
         }
     }
 
     // READ ALL
-    public List<Student> getAllStudents() {
+    public List<Product> getAllProducts() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery("from Student", Student.class).list();
+            return session.createQuery("from Product", Product.class).list();
         }
     }
 
     // UPDATE
-    public void updateStudent(Student student) {
+    public void updateProduct(Product product) {
         Transaction tx = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             tx = session.beginTransaction();
-            session.update(student);
+            session.update(product);
             tx.commit();
         }
     }
 
     // DELETE
-    public void deleteStudent(int id) {
+    public void deleteProduct(int id) {
         Transaction tx = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            Student student = session.get(Student.class, id);
-            if (student != null) {
+            Product product = session.get(Product.class, id);
+            if (product != null) {
                 tx = session.beginTransaction();
-                session.delete(student);
+                session.delete(product);
                 tx.commit();
             }
         }
